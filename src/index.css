@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700&family=Lato:wght@300;400;500;600;700&display=swap');
+
+/* 
+  Global Yoga Fest 2026 Design System
+  Theme: Spiritual, Serene, Indian Heritage
+  Colors: Saffron, Sage, Ivory, Earth tones
+*/
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 40 33% 97%;
+    --foreground: 25 30% 12%;
+
+    /* Card surfaces */
+    --card: 40 30% 95%;
+    --card-foreground: 25 30% 12%;
+
+    /* Popover */
+    --popover: 40 30% 98%;
+    --popover-foreground: 25 30% 12%;
+
+    /* Primary - Deep Saffron/Amber */
+    --primary: 28 85% 45%;
+    --primary-foreground: 40 33% 97%;
+
+    /* Secondary - Sage Green */
+    --secondary: 150 25% 35%;
+    --secondary-foreground: 40 33% 97%;
+
+    /* Muted - Warm cream */
+    --muted: 38 25% 90%;
+    --muted-foreground: 25 20% 40%;
+
+    /* Accent - Golden */
+    --accent: 38 75% 55%;
+    --accent-foreground: 25 30% 12%;
+
+    /* Destructive */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 40 33% 97%;
+
+    /* Borders & inputs */
+    --border: 35 20% 82%;
+    --input: 35 20% 85%;
+    --ring: 28 85% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --saffron: 28 85% 45%;
+    --saffron-light: 35 80% 70%;
+    --sage: 150 25% 35%;
+    --sage-light: 150 20% 70%;
+    --ivory: 40 33% 97%;
+    --earth: 25 30% 25%;
+    --gold: 45 90% 55%;
+    --lotus-pink: 340 60% 55%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(28 85% 45% / 0.9), hsl(25 70% 30% / 0.95));
+    --gradient-card: linear-gradient(180deg, hsl(40 30% 98%) 0%, hsl(38 25% 92%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(28 85% 45%), hsl(45 90% 55%));
+    --gradient-sage: linear-gradient(135deg, hsl(150 25% 35%), hsl(160 30% 45%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(25 30% 20% / 0.1);
+    --shadow-elevated: 0 10px 40px -10px hsl(25 30% 20% / 0.15);
+    --shadow-glow: 0 0 40px hsl(28 85% 45% / 0.2);
+
+    /* Sidebar (not used but kept for compatibility) */
+    --sidebar-background: 40 30% 96%;
+    --sidebar-foreground: 25 30% 20%;
+    --sidebar-primary: 28 85% 45%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 38 25% 88%;
+    --sidebar-accent-foreground: 25 30% 15%;
+    --sidebar-border: 35 20% 85%;
+    --sidebar-ring: 28 85% 45%;
+  }
+
+  .dark {
+    --background: 25 30% 8%;
+    --foreground: 40 25% 95%;
+
+    --card: 25 25% 12%;
+    --card-foreground: 40 25% 95%;
+
+    --popover: 25 25% 10%;
+    --popover-foreground: 40 25% 95%;
+
+    --primary: 28 80% 55%;
+    --primary-foreground: 25 30% 8%;
+
+    --secondary: 150 25% 45%;
+    --secondary-foreground: 40 25% 95%;
+
+    --muted: 25 20% 18%;
+    --muted-foreground: 40 15% 65%;
+
+    --accent: 38 70% 50%;
+    --accent-foreground: 25 30% 8%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 40 25% 95%;
+
+    --border: 25 20% 20%;
+    --input: 25 20% 22%;
+    --ring: 28 80% 55%;
+
+    --sidebar-background: 25 30% 10%;
+    --sidebar-foreground: 40 25% 90%;
+    --sidebar-primary: 28 80% 55%;
+    --sidebar-primary-foreground: 25 30% 8%;
+    --sidebar-accent: 25 20% 18%;
+    --sidebar-accent-foreground: 40 25% 90%;
+    --sidebar-border: 25 20% 20%;
+    --sidebar-ring: 28 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  /* Hero section styling */
+  .hero-gradient-overlay {
+    background: var(--gradient-hero);
+  }
+
+  /* Card hover effects */
+  .card-elevated {
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-4px);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effect */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Decorative divider */
+  .divider-lotus::after {
+    content: '✿';
+    display: block;
+    text-align: center;
+    color: hsl(var(--primary));
+    font-size: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Decorative background patterns */
+  .bg-pattern-lotus {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c5 10 15 15 15 25s-10 15-15 25c-5-10-15-15-15-25s10-15 15-25z' fill='%23d97706' fill-opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
